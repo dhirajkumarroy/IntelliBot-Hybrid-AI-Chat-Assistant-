@@ -1,0 +1,651 @@
+:root {
+  --bg: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+  --bot-color: #ffcc80;
+  --user-color: #80d8ff;
+}
+
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: white;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Chatbox Layout */
+#chatbox {
+  width: 90%;
+  max-width: 700px;
+  height: 70vh;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 24px;
+}
+
+/* Messages Area */
+#messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.user-msg {
+  flex-direction: row-reverse;
+}
+
+body.theme-blue  { --bot-color: #80deea; --user-color: #f8bbd0; }
+body.theme-green { --bot-color: #a5d6a7; --user-color: #ffe082; }
+body.theme-pink  { --bot-color: #f48fb1; --user-color: #ce93d8; }
+body.dark-mode   { background: #111; color: white; }
+
+.avatar {
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  background: #ffffff20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.bubble {
+  padding: 10px 15px;
+  border-radius: 20px;
+  max-width: 70%;
+  font-size: 15px;
+}
+
+.bot-msg .bubble {
+  background: var(--bot-color);
+  color: black;
+}
+
+.user-msg .bubble {
+  background: var(--user-color);
+  color: black;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+#input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #00c853;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00b342;
+}
+
+select{
+  padding: 10px 15px;
+  border: none;
+  background: #00c853;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+select:hover{
+  background: #00b342;
+}
+
+#sendBtn svg {
+  pointer-events: none;
+}
+
+/* Blobs Background Animation */
+.bg-blobs {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #ff6ec4, #7873f5);
+  border-radius: 50%;
+  filter: blur(20px);
+  opacity: 0.6;
+  animation: floatAround 30s infinite ease-in-out;
+}
+
+.b1 { top: 10%; left: 15%; animation-delay: 0s; }
+.b2 { top: 50%; left: 60%; animation-delay: 10s; }
+.b3 { top: 30%; left: 80%; animation-delay: 5s; }
+.b4 { top: 70%; left: 30%; animation-delay: 15s; }
+.b5 { top: 20%; left: 50%; animation-delay: 20s; }
+
+@keyframes floatAround {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(80px, -100px) scale(1.1); }
+  50%  { transform: translate(-100px, 60px) scale(0.95); }
+  75%  { transform: translate(120px, 80px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Extra loader styles inserted here */
+/* IntelliBot Magical Loader */
+#intellibot-splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a0033, #0d0d1a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 1s ease forwards;
+  color: white;
+  overflow: hidden;
+}
+
+.logo-wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.loader-svg {
+  width: 150px;
+  height: 150px;
+  animation: fadeIn 1s ease-in-out;
+  z-index: 2;
+}
+
+.rotate {
+  transform-origin: 50% 50%;
+  animation: spin 3s linear infinite;
+}
+
+.pulse {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.twinkle {
+  animation: twinkleStar 1.5s infinite ease-in-out;
+  transform-origin: center;
+}
+
+
+#splash-rocket {
+  /* position: fixed; */
+  /* top: 0; */
+  /* left: 0; */
+  /* width: 10%; */
+  /* height: 10vh; */
+  background: radial-gradient(circle at center, #1a0033, #0d0d1a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: spin 1s infinite ease forwards;
+}
+
+
+#splash-rocket {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  animation: none;
+  z-index: 3;
+}
+
+/* Splash Container */
+#intellibot-splash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #0f0c29, #302b63, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOutSplash 1.5s ease forwards;
+  animation-delay: 4.5s;
+  overflow: hidden;
+}
+
+/* Logo Wrapper */
+.logo-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+/* Rocket Icon */
+#splash-rocket {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  animation: rocketFly 2s ease-in-out forwards;
+  animation-delay: 2.5s;
+  z-index: 2;
+}
+
+/* SVG Logo */
+.loader-svg {
+  width: 180px;
+  height: 180px;
+  z-index: 1;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Eye & Twinkle */
+.eye {
+  animation: twinkleEye 1.2s infinite ease-in-out;
+  transform-origin: center;
+}
+
+/* Text Below */
+.loader-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  margin-top: 30px;
+  animation: pulseText 2s infinite ease-in-out;
+  color: #ffffffcc;
+  text-align: center;
+}
+
+/* --- Animations --- */
+@keyframes fadeOutSplash {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes rocketFly {
+  0% { bottom: -20px; opacity: 1; }
+  50% { bottom: 50vh; transform: translateX(-50%) scale(1.2); }
+  100% { bottom: 120vh; opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px #8e2de2); }
+  50% { filter: drop-shadow(0 0 25px #4a00e0); }
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes twinkleEye {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+#retrobg {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  color: #a3c;
+  background-color: #000;
+}
+
+/* ............................................................... */
+#retrobg-sky {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  top: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient( #214 75%, #249 );
+}
+
+/* ............................................................... */
+#retrobg-sunWrap {
+  position: relative;
+  width: 40%;
+  margin-bottom: -15%;
+}
+#retrobg-sun {
+  --glow-color: #d44;
+  padding-top: 100%;
+  border-radius: 50%;
+  background-image: linear-gradient( #fcdf11, #ff623f, #fe2085 50% );
+  box-shadow: 0 0 160px 80px var( --glow-color );
+  animation: 2s ease infinite alternate retrobg-sun-glow-anim;
+}
+.retrobg-shutdown #retrobg-sun {
+  background-image: linear-gradient( #000, #000 40% );
+  --glow-color: #000;
+}
+@keyframes retrobg-sun-glow-anim {
+  from { box-shadow: 0 0 160px 80px var( --glow-color ); }
+  to   { box-shadow: 0 0 200px 95px var( --glow-color ); }
+}
+
+/* ............................................................... */
+#retrobg-stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.retrobg-star {
+  position: absolute;
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+  background-color: #fff;
+}
+
+/* ............................................................... */
+#retrobg-mountains {
+  position: absolute;
+  width: 100%;
+  height: 30%;
+}
+.retrobg-mountain {
+  position: absolute;
+  width: 30%;
+  height: 100%;
+  background-image: linear-gradient( #000 70%, #111 85%, #fff1 );
+}
+#retrobg-mountains-left { left: 0; clip-path: polygon( 0% 100%,0% 55%,5% 60%,10% 55%,20% 50%,25% 42%,30% 38%,33% 35%,40% 45%,50% 50%,60% 70%,70% 85%,75% 82%,80% 91%,85% 90%,90% 95%,95% 98%,100% 100% ); }
+#retrobg-mountains-right { right: 0; clip-path: polygon( 0% 100%,5% 95%,10% 85%,15% 87%,20% 80%,25% 78%,30% 65%,40% 70%,50% 57%,60% 53%,67% 68%,70% 70%,75% 66%,80% 55%,90% 50%,95% 60%,100% 57%,100% 100% ); }
+
+/* ............................................................... */
+#retrobg-cityWrap {
+  position: absolute;
+  width: 50%;
+  margin-left: -1%;
+}
+#retrobg-city {
+  padding-top: 20%;
+}
+.retrobg-building {
+  position: absolute;
+  width: 5%;
+  height: 100%;
+  bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background-image: linear-gradient( 0deg, rgba( 17, 17, 34, 0 ), #112 30px, #000 );
+}
+.retrobg-building:nth-child( odd ) {
+  background-image: linear-gradient( 0deg, rgba( 24, 24, 42, 0 ), #223 30px, #000 );
+}
+.retrobg-antenna::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  margin-left: calc( -1px - 5% );
+  bottom: 100%;
+  width: 10%;
+  min-width: 2px;
+  height: 33%;
+  background-color: #000;
+}
+
+/* ............................................................... */
+#retrobg-ground {
+  position: absolute;
+  overflow: hidden;
+  width: 100%;
+  height: 45%;
+  bottom: 0;
+  border-top: 2px solid #bf578c;
+  background-color: #000;
+}
+.retrobg-shutdown #retrobg-ground {
+  border-color: #000;
+}
+#retrobg-groundShadow {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient( #000 0%, transparent );
+}
+
+/* ............................................................... */
+#retrobg-linesWrap {
+  height: 100%;
+  perspective: 1000px;
+  perspective-origin: center top;
+}
+#retrobg-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  animation: .35s linear infinite retrobg-lines-anim;
+}
+.retrobg-shutdown #retrobg-lines {
+  animation-duration: 5s;
+}
+@keyframes retrobg-lines-anim {
+  from { transform: rotateX( 84deg ) translateY( 0 ); }
+  to { transform: rotateX( 84deg ) translateY( 100px ); }
+}
+#retrobg-hlines,
+#retrobg-vlines {
+  position: absolute;
+  left: calc( ( 900% - 100% ) / -2 );
+  width: 900%;
+  height: 500%;
+}
+#retrobg-vlines {
+  display: flex;
+  justify-content: center;
+}
+.retrobg-hline,
+.retrobg-vline {
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+}
+.retrobg-hline { height: 3px; }
+.retrobg-vline { width: 3px; }
+.retrobg-hline + .retrobg-hline { margin-top: 98px; }
+.retrobg-vline + .retrobg-vline { margin-left: 48px; }
+
+#retrobg {
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index:-10;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #chatbox {
+    position: relative;
+    z-index: 10;
+  }
+
+
+  css-doodle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -5;
+  pointer-events: none;
+} 
+
+css-doodle {
+  --color: @p(#51eaea, #fffde1, #ff9d76, #FB3569);
+  --rule: (
+    :doodle {
+      @grid: 30x1 / 18vmin;
+      --deg: @p(-180deg, 180deg);
+    }
+    :container {
+      perspective: 30vmin;
+    }
+    :after, :before {
+      content: '';
+      background: var(--color); 
+      @place-cell: @r(100%) @r(100%);
+      @size: @r(6px);
+      /* @shape: heart; */
+    }
+
+    @place-cell: center;
+    @size: 100%;
+
+    box-shadow: @m2(0 0 50px var(--color));
+    background: @m100(
+      radial-gradient(var(--color) 50%, transparent 0) 
+      @r(-20%, 120%) @r(-20%, 100%) / 1px 1px
+      no-repeat
+    );
+
+    will-change: transform, opacity;
+    animation: scale-up 12s linear infinite;
+    animation-delay: calc(-12s / @I * @i);
+
+    @keyframes scale-up {
+      0%, 95.01%, 100% {
+        transform: translateZ(0) rotate(0);
+        opacity: 0;
+      }
+      10% { 
+        opacity: 1; 
+      }
+      95% {
+        transform: 
+          translateZ(35vmin) rotateZ(@var(--deg));
+      }
+    }
+  )
+}
+/* css-doodle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -5;
+  pointer-events: none;
+} */
+
+/* css-doodle {
+  --color: @p(#51eaea, #fffde1, #ff9d76, #FB3569);
+  --rule: (
+    :doodle {
+      @grid: 30x1 / 18vmin;
+      --deg: @p(-180deg, 180deg);
+    } */
+    /* container {
+      perspective: 30vmin;
+    } */
+    /* :after, :before {
+      content: '';
+      background: var(--color); 
+      @place-cell: @r(100%) @r(100%);
+      @size: @r(6px);
+      @shape: heart; 
+    } */
+
+    /* @place-cell: center;
+    @size: 100%;
+
+    box-shadow: @m2(0 0 50px var(--color));
+    background: @m100(
+      radial-gradient(var(--color) 50%, transparent 0) 
+      @r(-20%, 120%) @r(-20%, 100%) / 1px 1px
+      no-repeat
+    ); */
+
+    /* will-change: transform, opacity;
+    animation: scale-up 12s linear infinite;
+    animation-delay: calc(-12s / @I * @i); */
+
+    /* @keyframes scale-up {
+      :0%, 95.01%, 100% {
+        transform: translateZ(0) rotate(0);
+        opacity: 0;
+      }
+      10% { 
+        opacity: 1; 
+      }
+      95% {
+        transform: 
+          translateZ(35vmin) rotateZ(@var(--deg));
+      }
+    } */
+  /* );
+} */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#chatbox {
+  position: relative;
+  z-index: 10;
+}
+
+

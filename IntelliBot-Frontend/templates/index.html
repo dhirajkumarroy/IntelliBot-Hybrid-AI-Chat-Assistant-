@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IntelliBot PRO+</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <!-- css-doodle script -->
+  <script src="https://unpkg.com/css-doodle@0.34.9/css-doodle.min.js"></script>
+
+  <!-- Splash Rocket Animation -->
+  <audio id="cinematic-music" src="/static/music/cinematic-intro.mp3" preload="auto"></audio>
+  <audio id="launch-sound" src="/static/rocket-launch.mp3" preload="auto"></audio>
+</head>
+<body class="default-theme">
+
+  <!-- ✅ Rocket Splash Screen -->
+  <div id="rocket-splash">
+    <div class="portal">
+      <div class="swirl">
+        <div class="swirl-inner"></div>
+      </div>
+    </div>
+    <h1 class="splash-text">🚀 Launching IntelliBot into the Wormhole...</h1>
+  </div>
+
+  <!-- ✅ Magical IntelliBot Loader -->
+  <div id="intellibot-splash">
+    <div class="logo-wrapper">
+      <svg class="loader-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glowing circular base -->
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#9C27B0" stroke-width="4" class="rotate" />
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="5,5" class="pulse" />
+        <!-- Star burst effects -->
+        <g class="twinkle">
+          <circle cx="160" cy="50" r="3" fill="#FFD700"/>
+          <circle cx="40" cy="150" r="2" fill="#80D8FF"/>
+          <circle cx="170" cy="130" r="2.5" fill="#F48FB1"/>
+        </g>
+        <!-- IntelliBot Icon -->
+        <g transform="translate(70, 70)">
+          <rect width="60" height="60" rx="15" ry="15" fill="#00E5FF" opacity="0.8" />
+          <circle cx="15" cy="20" r="5" fill="white"/>
+          <circle cx="45" cy="20" r="5" fill="white"/>
+          <rect x="20" y="40" width="20" height="5" fill="white" rx="2" />
+        </g>
+      </svg>
+      <img id="splash-rocket" src="/static/avatar/rocket-up.gif" alt="Rocket">
+    </div>
+    <div class="loader-text">Launching <strong>IntelliBot</strong> into Orbit...</div>
+  </div>
+
+  <!-- Backgrounds -->
+  <div id="blobs-bg" class="bg-blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="blob b5"></div>
+  </div>
+  <div id="particles-js" style="display: none;"></div>
+  <canvas id="stars-bg" style="display: none; position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100%;"></canvas>
+
+  <!-- Splash Screen -->
+  <div id="splash">
+    <h1>🪄 Loading IntelliBot...</h1>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <select id="bgSelect">
+      <option value="blobs">🌸 Blobs</option>
+      <option value="particles">✨ Particles</option>
+      <option value="stars">🌌 Stars</option>
+    </select>
+    <select id="avatarSelect">
+      <option value="🤖">🤖 Bot</option>
+      <option value="🦉">🦉 Owl</option>
+      <option value="🧠">🧠 Brain</option>
+    </select>
+    <select id="themeSelect">
+      <option value="default">💬 Default</option>
+      <option value="blue">🌊 Ocean</option>
+      <option value="green">🌿 Green</option>
+      <option value="pink">🌸 Pink</option>
+    </select>
+    <button id="toggleMode">🌗 Toggle Mode</button>
+    <button id="downloadPDF">📄 Save PDF</button>
+  </div>
+
+  <!-- Chatbox -->
+  <div id="chatbox">
+    <h1>🤖 IntelliBot PRO+</h1>
+    <div id="botAvatarWrapper">
+      <img id="botAvatar" src="/static/avatar/rubber-hose-old-cartoons.gif" height="0" width="0" alt="Bot Avatar" />
+    </div>
+    <div id="messages"></div>
+    <div class="input-area">
+      <input type="text" id="input" placeholder="Ask me anything..." autocomplete="off" />
+      <div id="rocket-launch">🚀</div>
+      <button id="voiceBtn" title="Voice Input">🎤</button>
+      <button id="sendBtn" title="Send">📨</button>
+      <button id="stopBtn" title="Stop" style="display: none;">⛔</button>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="typing-sound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+  <script src="/static/script.js" defer></script>
+</body>
+</html>
